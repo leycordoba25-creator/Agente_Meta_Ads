@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio práctico — Agente Meta Ads en Visual Studio Code</title>
+
+<style>
+:root{
+  --navy:#102A43;
+  --blue:#2563EB;
+  --blue-dark:#1D4ED8;
+  --sky:#EAF2FF;
+  --sky-2:#F5F8FF;
+  --ink:#243B53;
+  --muted:#66788A;
+  --line:#D9E2EC;
+  --ok:#2F855A;
+  --warn:#B7791F;
+  --danger:#C53030;
+  --accent:#7C3AED;
+  --accent-soft:#F4EEFF;
+  --white:#FFFFFF;
+  --soft:#F7F9FC;
+  --cream:#FFF9EE;
+  --mint:#EEF8F3;
+  --cyan:#EDF8FC;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Inter, "Segoe UI", Arial, sans-serif;
+  color:var(--ink);
+  background:#F3F6FA;
+  line-height:1.6;
+  font-size:16px;
+}
+
+header{
+  background:linear-gradient(135deg,#102A43 0%, #173F75 55%, #2563EB 100%);
+  color:white;
+  padding:54px 24px 46px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.wrap{
+  width:min(1140px, calc(100% - 32px));
+  margin:auto;
+}
+
+.kicker{
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:800;
+  opacity:.82;
+}
+
+.authorline{
+  margin-top:14px;
+  font-size:15px;
+  font-weight:800;
+  color:#FFFFFF;
+}
+
+.academic{
+  margin-top:5px;
+  font-size:13px;
+  opacity:.88;
+  max-width:900px;
+}
+
+h1{
+  font-size:clamp(34px,5vw,54px);
+  line-height:1.05;
+  letter-spacing:-.02em;
+  margin:18px 0 16px;
+  max-width:920px;
+}
+
+header p{
+  max-width:900px;
+  font-size:18px;
+  margin:0;
+  opacity:.95;
+}
+
+.badges{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.badge{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  padding:7px 11px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+  backdrop-filter:blur(4px);
+}
+
+main{
+  padding:30px 0 64px;
+}
+
+.card{
+  background:var(--white);
+  border:1px solid #E4EAF1;
+  border-radius:20px;
+  padding:28px;
+  margin:20px auto;
+  box-shadow:0 8px 24px rgba(16,42,67,.05);
+}
+
+h2{
+  color:var(--navy);
+  margin:0 0 14px;
+  font-size:26px;
+  letter-spacing:-.01em;
+}
+
+h3{
+  color:var(--blue-dark);
+  margin:24px 0 10px;
+  font-size:18px;
+}
+
+p{
+  margin-top:8px;
+  margin-bottom:12px;
+}
+
+.lead{
+  font-size:18px;
+  color:#3C5267;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+@media(max-width:850px){
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+
+.note,.alert,.success,.info{
+  border-radius:14px;
+  padding:15px 17px;
+  margin:16px 0;
+  border:1px solid transparent;
+}
+
+.note{
+  background:var(--sky-2);
+  border-color:#D8E5FF;
+  color:#29415B;
+}
+
+.alert{
+  background:var(--cream);
+  border-color:#F3D8A6;
+  color:#6F4B16;
+}
+
+.success{
+  background:var(--mint);
+  border-color:#CDE9DA;
+  color:#245B43;
+}
+
+.info{
+  background:var(--cyan);
+  border-color:#CFEAF2;
+  color:#265B69;
+}
+
+.manual,.auto,.tip{
+  border-radius:16px;
+  padding:18px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+}
+
+.manual{
+  background:#FFFDF9;
+  border-color:#EADFCB;
+}
+
+.auto{
+  background:#F8FAFF;
+  border-color:#D8E2F7;
+}
+
+.tip{
+  background:#FBFCFE;
+  border-color:#E2E8F0;
+}
+
+.tip strong{
+  display:block;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+
+.placeholder{
+  color:var(--accent);
+  background:var(--accent-soft);
+  font-weight:900;
+  padding:2px 6px;
+  border-radius:6px;
+}
+
+code,pre{
+  font-family:Consolas,Monaco,monospace;
+}
+
+code{
+  background:#F3F5F8;
+  padding:2px 5px;
+  border-radius:5px;
+  color:#334E68;
+}
+
+pre{
+  white-space:pre-wrap;
+  word-break:break-word;
+  background:#132238;
+  color:#EEF4FF;
+  padding:18px;
+  border-radius:14px;
+  overflow:auto;
+  border:1px solid #243B53;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+
+pre .ph{
+  color:#E9B2FF;
+  font-weight:800;
+}
+
+label{
+  font-weight:800;
+  color:var(--navy);
+  display:block;
+  margin:14px 0 6px;
+  font-size:14px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #C8D3DF;
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  transition:.15s ease;
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:#6EA1FF;
+  box-shadow:0 0 0 3px rgba(37,99,235,.10);
+}
+
+textarea{
+  min-height:92px;
+  resize:vertical;
+}
+
+.hint,.mini,.source{
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+.req{color:#B42318}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:800;
+  cursor:pointer;
+  margin:3px;
+  transition:.15s ease;
+}
+
+button:hover{transform:translateY(-1px)}
+
+.primary{
+  background:var(--blue);
+  color:white;
+  box-shadow:0 6px 14px rgba(37,99,235,.18);
+}
+
+.primary:hover{background:var(--blue-dark)}
+
+.secondary{
+  background:#EEF3F8;
+  color:var(--navy);
+}
+
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:14px 0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+
+th,td{
+  border-bottom:1px solid var(--line);
+  padding:12px 13px;
+  vertical-align:top;
+  text-align:left;
+}
+
+tr:last-child td{border-bottom:0}
+
+th{
+  background:#F4F7FB;
+  color:var(--navy);
+  font-size:13px;
+}
+
+.flow{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  padding:18px 0 8px;
+}
+
+.flow .box{
+  background:#F5F8FF;
+  border:1px solid #D7E2F7;
+  color:var(--navy);
+  padding:11px 13px;
+  border-radius:12px;
+  font-weight:800;
+  text-align:center;
+  min-width:120px;
+}
+
+.flow .arrow{
+  font-size:20px;
+  color:#7A8EA5;
+}
+
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.chip{
+  padding:7px 10px;
+  border-radius:999px;
+  background:#F0F4F8;
+  color:#3C5267;
+  font-size:12.5px;
+  font-weight:700;
+}
+
+.bigprompt{
+  min-height:620px;
+  font-family:Consolas,monospace;
+  font-size:13px;
+  background:#FBFCFE;
+}
+
+.checkrow{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin:9px 0;
+}
+
+.checkrow input{
+  width:auto;
+  margin-top:5px;
+}
+
+.placement-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px 16px;
+  background:#FBFCFE;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+}
+
+@media(max-width:700px){
+  .placement-grid{grid-template-columns:1fr}
+}
+
+.checkopt{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  font-weight:600;
+  color:#40566C;
+}
+
+.checkopt input{
+  width:auto;
+  margin-top:5px;
+}
+
+.platform{
+  grid-column:1/-1;
+  font-weight:900;
+  color:var(--blue-dark);
+  margin-top:8px;
+  padding-bottom:5px;
+  border-bottom:1px solid #E4EAF1;
+}
+
+.conditional{
+  display:none;
+  background:#FBFCFF;
+  border:1px solid #DEE6F2;
+  border-radius:14px;
+  padding:16px;
+  margin-top:14px;
+}
+
+.conditional.show{display:block}
+
+.objective-box{
+  background:#F8FAFD;
+  border:1px solid #DFE7F0;
+  border-radius:14px;
+  padding:16px;
+  margin:12px 0;
+}
+
+.tag-ok,.tag-warn{
+  display:inline-block;
+  font-weight:800;
+  padding:3px 7px;
+  border-radius:999px;
+  font-size:11.5px;
+}
+
+.tag-ok{
+  background:#E7F6EE;
+  color:#28704C;
+}
+
+.tag-warn{
+  background:#FFF3DC;
+  color:#8A5A14;
+}
+
+.tipgrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:16px;
+}
+
+@media(max-width:850px){
+  .tipgrid{grid-template-columns:1fr}
+}
+
+.route{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+
+.route .r{
+  background:#FAFBFD;
+  border:1px solid #DEE5ED;
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+  color:#3C5267;
+}
+
+.route .r b{
+  display:block;
+  color:var(--blue);
+  font-size:22px;
+  margin-bottom:3px;
+}
+
+@media(max-width:850px){
+  .route{grid-template-columns:1fr 1fr}
+}
+
+.gloss{
+  background:#FFFDF8;
+  border:1px solid #EFE3C5;
+  border-radius:14px;
+  padding:15px;
+  margin-top:16px;
+  color:#4B5563;
+}
+
+.footer{
+  color:#6B7C8F;
+  text-align:center;
+  font-size:13px;
+  padding:26px 16px 10px;
+}
+
+a{
+  color:var(--blue);
+  text-decoration:none;
+}
+
+a:hover{text-decoration:underline}
+
+ul{
+  padding-left:22px;
+}
+
+li{margin:6px 0}
+
+hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:22px 0;
+}
+</style>
+
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="kicker">Laboratorio aplicado • Meta Ads + API + Automatización</div>
+  <div class="authorline">Elaborado por Leydis Córdoba — DC Consultorías SAS</div>
+  <div class="academic">Material con fines exclusivamente académicos. Laboratorio de construcción de Agente Meta Ads con Visual Studio Code — Cel. 3106315167</div>
+  <h1>Construye paso a paso el Prompt Maestro de tu Agente Meta Ads</h1>
+  <p>Este laboratorio te guía desde la información básica del negocio hasta un Prompt Maestro listo para usar en Claude Code. La idea es reducir al máximo las paradas por información faltante y dejar el proyecto preparado para validar Meta antes de crear cualquier campaña. Solo crearás manualmente <strong>.env</strong> y <strong>.gitignore</strong>.</p>
+  <div class="badges">
+    <span class="badge">Visual Studio Code</span><span class="badge">Claude Code</span>
+    <span class="badge">Meta Marketing API</span><span class="badge">Node.js</span>
+    <span class="badge">Revisión previa</span><span class="badge">Aprobación del usuario</span>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="card">
+<h2>Antes de empezar: cómo aprovechar mejor este laboratorio</h2>
+<p class="lead">No necesitas saber programar para completar esta primera parte. Tu tarea principal es <strong>tomar buenas decisiones de negocio</strong>; Claude Code se encargará de construir la base técnica siguiendo esas decisiones.</p>
+
+<div class="route">
+  <div class="r"><b>1</b>Define el negocio</div>
+  <div class="r"><b>2</b>Configura Meta</div>
+  <div class="r"><b>3</b>Genera el prompt</div>
+  <div class="r"><b>4</b>Valida antes de crear</div>
+</div>
+
+<div class="tipgrid">
+  <div class="tip"><strong>💡 Tip 1 — No adivines</strong>Si un dato no está claro, déjalo como <span class="placeholder">XXXXX</span> o “Por validar”. Es mejor una pregunta pendiente que una configuración inventada.</div>
+  <div class="tip"><strong>💡 Tip 2 — Separa negocio y tecnología</strong>Primero decide objetivo, público, ciudad, presupuesto, destino y formato. Después deja que el agente traduzca eso a campos técnicos de Meta.</div>
+  <div class="tip"><strong>💡 Tip 3 — Crear no es publicar</strong>El agente debe preparar y crear en estado pausado. La publicación es una decisión posterior de la persona responsable.</div>
+  <div class="tip"><strong>💡 Tip 4 — Revisa los requisitos antes</strong>WhatsApp, Instagram, formularios, píxel, catálogo y método de pago pueden requerir configuraciones previas en Meta.</div>
+  <div class="tip"><strong>💡 Tip 5 — Una sola decisión a la vez</strong>Si Meta ofrece varias opciones válidas, el agente debe presentarlas de forma sencilla y esperar tu elección.</div>
+  <div class="tip"><strong>💡 Tip 6 — Guarda evidencia</strong>Trabaja con IDs, estados y comprobaciones reales. Esto ayuda a evitar duplicados y facilita explicar qué hizo el agente.</div>
+</div>
+
+<div class="gloss"><strong>Mini glosario:</strong> <b>GET</b> = consultar información sin modificarla. <b>POST</b> = crear un objeto en Meta. <b>Preflight / revisión previa</b> = comprobar que todo está listo antes de crear. <b>Placement / ubicación</b> = lugar donde puede aparecer el anuncio, por ejemplo Feed, Stories o Reels.</div>
+</section>
+
+<section class="card">
+<h2>1. La lógica del agente</h2>
+<div class="flow">
+  <div class="box">Negocio define</div><div class="arrow">→</div>
+  <div class="box">Agente interpreta</div><div class="arrow">→</div>
+  <div class="box">Valida Meta</div><div class="arrow">→</div>
+  <div class="box">Plan + Preflight</div><div class="arrow">→</div>
+  <div class="box">Usuario autoriza</div><div class="arrow">→</div>
+  <div class="box">Crea PAUSED</div><div class="arrow">→</div>
+  <div class="box">Usuario revisa</div>
+</div>
+<div class="note"><strong>Regla fácil de recordar:</strong> lo conocido se configura, lo variable se pregunta y lo crítico se aprueba.</div>
+</section>
+
+<section class="card">
+<h2>2. Prepara los dos archivos que protegen y conectan el proyecto</h2>
+<div class="grid2">
+<div class="manual">
+<h3 style="margin-top:0">A. <code>.env</code></h3>
+<p>El agente debe leer estas variables, pero jamás imprimir o copiar los tokens. No necesitas crear manualmente las demás carpetas del proyecto. Lo marcado en <span class="placeholder">XXXXX</span> debe reemplazarse.</p>
+<pre>META_ACCESS_TOKEN=<span class="ph">XXXXX_TOKEN_MARKETING_API</span>
+META_AD_ACCOUNT_ID=<span class="ph">XXXXX_ID_CUENTA_PUBLICITARIA</span>
+META_APP_ID=<span class="ph">XXXXX_ID_APP_META</span>
+META_API_VERSION=<span class="ph">XXXXX_VERSION_API_VIGENTE</span>
+META_PAGE_ID=<span class="ph">XXXXX_ID_PAGINA_FACEBOOK</span>
+META_INSTAGRAM_ACTOR_ID=<span class="ph">XXXXX_ID_INSTAGRAM_SI_APLICA</span>
+
+# Solo si el destino/medición lo requiere:
+META_PIXEL_ID=<span class="ph">XXXXX_PIXEL_O_DATASET_ID_SI_APLICA</span>
+META_CATALOG_ID=<span class="ph">XXXXX_CATALOGO_SI_APLICA</span>
+META_LEAD_FORM_ID=<span class="ph">XXXXX_FORMULARIO_SI_YA_EXISTE</span>
+META_PROMOTED_APP_ID=<span class="ph">XXXXX_APP_ID_SI_APLICA</span>
+
+# Solo para configuraciones WhatsApp que lo requieran:
+META_WHATSAPP_BUSINESS_ACCOUNT_ID=<span class="ph">XXXXX_WABA_ID_SI_APLICA</span>
+META_WHATSAPP_PHONE_NUMBER_ID=<span class="ph">XXXXX_PHONE_NUMBER_ID_SI_APLICA</span>
+META_PAGE_ACCESS_TOKEN=<span class="ph">XXXXX_PAGE_TOKEN_SI_META_LO_REQUIERE</span>
+
+DRY_RUN=true
+ALLOW_WRITES=false
+ALLOW_ACTIVATION=false</pre>
+<div class="hint">Las variables opcionales solo deben ser exigidas cuando el objetivo/destino seleccionado realmente las necesite.</div>
+</div>
+<div class="manual">
+<h3 style="margin-top:0">B. <code>.gitignore</code></h3>
+<pre>.env
+node_modules/
+logs/
+reports/
+.DS_Store
+Thumbs.db</pre>
+<div class="alert"><strong>Importante:</strong> el token nunca va en el Prompt Maestro, README, CLAUDE.md, GitHub ni capturas de clase.</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Define la información básica del negocio</h2>
+<div class="grid2">
+<div>
+<label>Empresa <span class="req">*</span></label><input id="empresa" placeholder="Ej.: Nexo Muebles">
+<label>Producto o servicio <span class="req">*</span></label><input id="servicio" placeholder="Ej.: Mobiliario ergonómico para oficinas">
+<label>Propuesta de valor <span class="req">*</span></label><textarea id="valor" placeholder="¿Qué problema resuelve y por qué elegir esta oferta?"></textarea>
+<label>Objetivo comercial <span class="req">*</span></label><textarea id="objCom" placeholder="Ej.: generar visitas calificadas y solicitudes de cotización"></textarea>
+</div>
+<div>
+<label>País <span class="req">*</span></label><input id="pais" value="Colombia">
+<label>Ciudad / zona <span class="req">*</span></label><input id="ciudad" placeholder="Ej.: Medellín y Valle de Aburrá">
+<label>Público objetivo <span class="req">*</span></label><textarea id="publico" placeholder="Cargo, tipo de empresa/persona, necesidad, intención de compra..."></textarea>
+<label>Edad</label><input id="edad" placeholder="Ej.: 25–65+">
+<label>Intereses / señales</label><textarea id="intereses" placeholder="Ej.: pequeñas empresas, administración de ventas, mobiliario de oficina"></textarea>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Elige el objetivo de Meta y luego el destino</h2>
+<p>Meta organiza actualmente sus campañas en seis grandes objetivos. Elige primero qué quieres lograr. A partir de esa elección, el laboratorio te mostrará los destinos que podrían aplicar. <strong>El agente siempre debe confirmar en Meta que la combinación sigue disponible</strong> antes de crear algo.</p>
+
+<label>Objetivo publicitario Meta <span class="req">*</span></label>
+<select id="objMeta" onchange="updateDestinations()">
+  <option value="OUTCOME_AWARENESS">Reconocimiento — OUTCOME_AWARENESS</option>
+  <option value="OUTCOME_TRAFFIC" selected>Tráfico — OUTCOME_TRAFFIC</option>
+  <option value="OUTCOME_ENGAGEMENT">Interacción — OUTCOME_ENGAGEMENT</option>
+  <option value="OUTCOME_LEADS">Clientes potenciales — OUTCOME_LEADS</option>
+  <option value="OUTCOME_APP_PROMOTION">Promoción de app — OUTCOME_APP_PROMOTION</option>
+  <option value="OUTCOME_SALES">Ventas — OUTCOME_SALES</option>
+</select>
+
+<div class="objective-box">
+  <strong>Destino / ubicación de conversión <span class="req">*</span></strong>
+  <select id="destination" onchange="updateDestinationRequirements()"></select>
+  <div id="destinationHint" class="hint"></div>
+</div>
+
+<div id="dest_website" class="conditional">
+  <h3 style="margin-top:0">Destino: Sitio web</h3>
+  <label>URL final</label><input id="url" placeholder="https://www.empresa.com/servicio">
+  <label>Pixel/Dataset para medición u optimización (si aplica)</label><input id="pixelInfo" placeholder="XXXXX_PIXEL_O_DATASET_ID / Por validar / No aplica">
+</div>
+
+<div id="dest_app" class="conditional">
+  <h3 style="margin-top:0">Destino: Aplicación</h3>
+  <label>ID de la aplicación promovida</label><input id="appId" placeholder="XXXXX_APP_ID">
+  <label>URL App Store / Google Play</label><input id="appStoreUrl" placeholder="XXXXX_URL_APP">
+  <div class="alert">Para campañas de app, el agente debe validar App ID, store URL, eventos/SDK y el <code>promoted_object</code> requerido por la configuración.</div>
+</div>
+
+<div id="dest_leadform" class="conditional">
+  <h3 style="margin-top:0">Destino: Formulario instantáneo</h3>
+  <label>¿Formulario existente o por crear?</label>
+  <select id="leadFormMode"><option>Formulario existente</option><option>Crear formulario nuevo con aprobación del usuario</option></select>
+  <label>ID del formulario si ya existe</label><input id="leadFormId" placeholder="XXXXX_LEAD_FORM_ID">
+  <label>Datos que se desean solicitar</label><textarea id="leadFields" placeholder="Ej.: nombre, empresa, correo, teléfono, necesidad"></textarea>
+</div>
+
+<div id="dest_whatsapp" class="conditional">
+  <h3 style="margin-top:0">Destino: WhatsApp</h3>
+  <div class="alert"><strong>Requisito real de Meta:</strong> para anuncios que hacen clic a WhatsApp se requiere WhatsApp Business; un número personal no es suficiente. El número debe estar vinculado a la Página de Facebook o al portafolio empresarial correspondiente.</div>
+  <label>¿WhatsApp Business está configurado?</label>
+  <select id="waConfigured"><option>No confirmado</option><option>Sí</option></select>
+  <label>¿Número vinculado a Página / portafolio empresarial?</label>
+  <select id="waLinked"><option>No confirmado</option><option>Sí</option></select>
+  <label>Número WhatsApp Business</label><input id="waNumber" placeholder="+57XXXXXXXXXX">
+  <label>WABA ID (si aplica a la integración)</label><input id="wabaId" placeholder="XXXXX_WABA_ID">
+  <label>Phone Number ID (si aplica)</label><input id="waPhoneId" placeholder="XXXXX_PHONE_NUMBER_ID">
+  <div class="info">Si el anuncio usa identidad de Instagram y el clic va a WhatsApp, el agente debe validar también la vinculación de la cuenta profesional de Instagram con WhatsApp Business cuando Meta la exija para esa ruta.</div>
+</div>
+
+<div id="dest_messenger" class="conditional">
+  <h3 style="margin-top:0">Destino: Messenger</h3>
+  <p>Requiere una Página autorizada y configuración compatible de anuncios de mensajería.</p>
+</div>
+
+<div id="dest_instagram_direct" class="conditional">
+  <h3 style="margin-top:0">Destino: Instagram Direct</h3>
+  <p>Requiere cuenta profesional de Instagram válida, conectada y utilizable para la cuenta publicitaria.</p>
+</div>
+
+<div id="dest_instagram_profile" class="conditional">
+  <h3 style="margin-top:0">Destino: Perfil de Instagram</h3>
+  <p>Requiere identidad profesional de Instagram y compatibilidad del objetivo/destination_type vigente.</p>
+</div>
+
+<div id="dest_calls" class="conditional">
+  <h3 style="margin-top:0">Destino: Llamadas</h3>
+  <label>Teléfono del negocio</label><input id="callNumber" placeholder="+57XXXXXXXXXX">
+  <div class="hint">Call Ads no está disponible para todas las combinaciones. El agente debe validar objetivo, país, placements y configuración actual antes del POST.</div>
+</div>
+
+<div id="dest_catalog" class="conditional">
+  <h3 style="margin-top:0">Destino: Catálogo / Tienda</h3>
+  <label>Catalog ID</label><input id="catalogId" placeholder="XXXXX_CATALOG_ID">
+  <label>Product Set ID si aplica</label><input id="productSetId" placeholder="XXXXX_PRODUCT_SET_ID">
+</div>
+
+<div id="dest_onad" class="conditional">
+  <h3 style="margin-top:0">Interacción dentro de Meta</h3>
+  <p>La acción principal ocurre dentro del anuncio, publicación, video o experiencia de Meta. El agente no debe inventar una URL externa si no corresponde.</p>
+</div>
+
+<div id="dest_none" class="conditional">
+  <h3 style="margin-top:0">Sin destino externo obligatorio</h3>
+  <p>Adecuado para casos orientados a alcance/reconocimiento donde la configuración aprobada no necesita un destino externo principal. Si el creativo incorpora enlace, debe validarse de forma independiente.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Decide con qué identidad aparecerá el anuncio</h2>
+<p>La identidad responde a una pregunta sencilla: <strong>¿qué cuenta verá la audiencia como anunciante?</strong> Puede ser la Página de Facebook o la Página junto con una cuenta profesional de Instagram. Esto es independiente de si la pieza será nueva o existente.</p>
+<label>Identidad publicitaria deseada <span class="req">*</span></label>
+<select id="identity">
+  <option value="PAGE_ONLY">Solo Página de Facebook</option>
+  <option value="PAGE_PLUS_IG">Página de Facebook + Instagram profesional</option>
+  <option value="TO_VALIDATE">Por validar durante el preflight</option>
+</select>
+<div class="alert"><strong>Aprendizaje del laboratorio:</strong> que Instagram esté vinculado orgánicamente a una Página no garantiza que pueda usarse como identidad publicitaria en una cuenta de anuncios concreta. El agente debe validarlo y detenerse si Meta lo rechaza.</div>
+</section>
+
+<section class="card">
+<h2>6. Decide si crearás una pieza nueva o usarás una publicación existente</h2>
+<p>Primero decide de dónde saldrá el contenido del anuncio. Si crearás una pieza nueva, el agente preparará el creativo desde cero. Si usarás una publicación existente, deberá validarla y reutilizarla sin reconstruirla.</p>
+
+<label>Origen del anuncio <span class="req">*</span></label>
+<select id="creativeSource" onchange="updateCreativeSource()">
+  <option value="NEW_CREATIVE">Crear anuncio desde cero</option>
+  <option value="EXISTING_FB_POST">Usar publicación existente de Facebook</option>
+  <option value="EXISTING_IG_MEDIA">Usar publicación/Reel existente de Instagram</option>
+</select>
+
+<div id="newCreativeBlock" class="conditional show">
+  <h3 style="margin-top:0">A. Crear anuncio desde cero</h3>
+
+  <div class="info"><strong>Para no confundirte:</strong> imagen, video y carrusel son formatos de la pieza; Feed, Stories y Reels son lugares donde esa pieza puede mostrarse.</div>
+
+  <label>Formato creativo principal <span class="req">*</span></label>
+  <select id="creativeFormat">
+    <option value="SINGLE_IMAGE">Imagen única</option>
+    <option value="SINGLE_VIDEO">Video único</option>
+    <option value="CAROUSEL">Carrusel</option>
+    <option value="VERTICAL_STORY_REEL">Pieza vertical 9:16 para Stories/Reels</option>
+    <option value="SQUARE_FEED">Pieza cuadrada 1:1 para Feed</option>
+    <option value="MULTI_ASSET">Adaptaciones múltiples por placement</option>
+  </select>
+
+  <div class="note">
+    <strong>No necesitas crear la carpeta del creativo antes de empezar.</strong>
+    Claude Code creará automáticamente <code>assets/approved/</code> junto con el proyecto.
+    Después te indicará cuándo colocar allí la pieza aprobada.
+  </div>
+
+  <label>¿Ya tienes lista la pieza que utilizarás en la campaña? <span class="req">*</span></label>
+  <select id="assetAvailability" onchange="updateAssetAvailability()">
+    <option value="READY">Sí, ya tengo la pieza</option>
+    <option value="PENDING">Todavía no, la agregaré después</option>
+  </select>
+
+  <div id="assetNameBlock" class="conditional show">
+    <label>Nombre del archivo</label>
+    <input id="assetFileName" placeholder="Ej.: anuncio_01.png">
+    <div class="hint">
+      Escribe solamente el nombre del archivo, <strong>no la ruta</strong>.
+      Cuando Claude cree el proyecto, te pedirá colocarlo dentro de <code>assets/approved/</code>.
+      Si el formato necesita varios archivos, puedes indicar sus nombres separados por coma.
+    </div>
+  </div>
+
+  <div id="assetPendingBlock" class="conditional">
+    <div class="info">
+      No hay problema. El agente construirá el proyecto y continuará con todas las validaciones que no dependan de la pieza.
+      La creación real del creativo quedará pendiente hasta que agregues el archivo.
+    </div>
+  </div>
+
+  <label>Copy aprobado o lineamientos</label>
+  <textarea id="copy" placeholder="Tono, promesa permitida, claims prohibidos..."></textarea>
+
+  <label>CTA aprobado</label>
+  <input id="cta" placeholder="Ej.: Más información / Enviar mensaje / Comprar">
+</div>
+
+<div id="existingFbBlock" class="conditional">
+  <h3 style="margin-top:0">B. Usar publicación existente de Facebook</h3>
+  <label>ID o referencia de la publicación</label>
+  <input id="existingFbPostId" placeholder="XXXXX_FACEBOOK_POST_ID">
+  <label>¿Se permite usar exactamente esa publicación sin modificarla?</label>
+  <select id="existingFbApproved">
+    <option>No confirmado</option>
+    <option>Sí, aprobado</option>
+  </select>
+  <div class="alert">El agente debe validar que la publicación pertenece a la Página autorizada y que es elegible para promoción. No debe volver a crear imagen, copy o publicación si se eligió esta ruta.</div>
+</div>
+
+<div id="existingIgBlock" class="conditional">
+  <h3 style="margin-top:0">C. Usar publicación o Reel existente de Instagram</h3>
+  <label>ID o referencia del contenido de Instagram</label>
+  <input id="existingIgMediaId" placeholder="XXXXX_INSTAGRAM_MEDIA_ID">
+  <label>¿Se permite usar exactamente ese contenido sin modificarlo?</label>
+  <select id="existingIgApproved">
+    <option>No confirmado</option>
+    <option>Sí, aprobado</option>
+  </select>
+  <div class="alert">El agente debe validar que la cuenta de Instagram profesional está autorizada para la cuenta publicitaria y que el contenido es elegible para promoción. No debe tratarlo como un Creative nuevo generado desde cero.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Así funcionará la pieza cuando ejecutes el Prompt Maestro</h2>
+<div class="flow">
+  <div class="box">Claude crea el proyecto</div><div class="arrow">→</div>
+  <div class="box">Crea assets/approved/</div><div class="arrow">→</div>
+  <div class="box">Te pide colocar la pieza</div><div class="arrow">→</div>
+  <div class="box">Tú la agregas</div><div class="arrow">→</div>
+  <div class="box">Claude la valida</div><div class="arrow">→</div>
+  <div class="box">Continúa el preflight</div>
+</div>
+<div class="success">
+  <strong>Experiencia esperada:</strong> si la pieza todavía no está disponible, el proyecto no se detiene.
+  Claude deja <code>CREATIVE_ASSET_STATUS = PENDING_USER_UPLOAD</code>, continúa con las demás comprobaciones y solo exige el archivo antes de crear el Ad Creative real.
+</div>
+<div class="alert">
+  <strong>Excepción:</strong> si elegiste usar una publicación existente de Facebook o Instagram, no debes subir una nueva imagen o video a <code>assets/approved/</code>. El agente trabajará con el ID del contenido existente.
+</div>
+</section>
+
+<section class="card">
+<h2>7. Elige dónde puede aparecer el anuncio</h2>
+<p>Puedes dejar que Meta distribuya el anuncio automáticamente o elegir ubicaciones específicas. Si eliges manualmente, el agente debe confirmar que esas ubicaciones son compatibles con el objetivo, destino y formato seleccionado.</p>
+
+<label>Estrategia de placements <span class="req">*</span></label>
+<select id="placementMode" onchange="togglePlacements()">
+  <option value="ADVANTAGE_PLUS">Advantage+ placements / automáticos</option>
+  <option value="MANUAL">Seleccionar placements manualmente</option>
+</select>
+
+<div id="manualPlacements" class="conditional">
+<div class="placement-grid">
+  <div class="platform">Facebook</div>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:feed"> Feed</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:story"> Stories</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:facebook_reels"> Reels</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:marketplace"> Marketplace</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:search"> Resultados de búsqueda</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:video_feeds"> Video Feeds</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:right_hand_column"> Columna derecha</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="facebook:profile_feed"> Feed de perfil</label>
+
+  <div class="platform">Instagram</div>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:stream"> Feed / stream</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:story"> Stories</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:reels"> Reels</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:explore"> Explore</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:explore_home"> Inicio de Explore</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:ig_search"> Búsqueda</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="instagram:profile_feed"> Feed de perfil</label>
+
+  <div class="platform">Messenger</div>
+  <label class="checkopt"><input type="checkbox" name="placement" value="messenger:messenger_home"> Messenger Home / Inbox</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="messenger:story"> Messenger Stories</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="messenger:sponsored_messages"> Sponsored Messages</label>
+
+  <div class="platform">Audience Network</div>
+  <label class="checkopt"><input type="checkbox" name="placement" value="audience_network:classic"> Classic</label>
+  <label class="checkopt"><input type="checkbox" name="placement" value="audience_network:rewarded_video"> Rewarded Video</label>
+
+  <div class="platform">WhatsApp</div>
+  <label class="checkopt"><input type="checkbox" name="placement" value="whatsapp:status"> WhatsApp Status <span class="tag-warn">validar elegibilidad</span></label>
+</div>
+<div class="alert">WhatsApp Status tiene reglas específicas. Meta indica que debe configurarse con requisitos de Ads that Click to WhatsApp y admite destinos compatibles como WhatsApp chat o sitio web según la configuración vigente. El agente debe validar esta combinación antes de escribir.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Define presupuesto, fechas y límites</h2>
+<div class="grid2">
+<div>
+<label>Presupuesto diario <span class="req">*</span></label><input id="presupuesto" type="number" placeholder="Ej.: 50000">
+<label>Moneda <span class="req">*</span></label><input id="moneda" value="COP">
+<label>Duración <span class="req">*</span></label><input id="duracion" placeholder="Ej.: 7 días">
+<label>Fecha de inicio</label><input id="fechaInicio" type="date">
+</div>
+<div>
+<label>¿Método de pago válido confirmado?</label><select id="pago"><option>No confirmado</option><option>Sí, confirmado</option></select>
+<label>Estrategia de puja</label>
+<select id="bidStrategy">
+  <option value="LOWEST_COST_WITHOUT_CAP">Menor costo sin límite — LOWEST_COST_WITHOUT_CAP</option>
+  <option value="USER_DECISION">Otra — requiere decisión del usuario y validación en Meta</option>
+</select>
+<label>Reglas / prohibiciones comerciales</label><textarea id="reglas" placeholder="Ej.: no cambiar presupuesto, no prometer resultados, no usar testimonios no autorizados."></textarea>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>9. Revisión previa: qué debe comprobar el agente antes de crear</h2>
+<table>
+<thead><tr><th>Área</th><th>Preflight obligatorio</th></tr></thead>
+<tbody>
+<tr><td>Objetivo + destino</td><td>Confirmar que la combinación sigue permitida por <code>META_API_VERSION</code> y por el tipo de anuncio.</td></tr>
+<tr><td>Origen del anuncio</td><td>Distinguir entre Creative nuevo y publicación existente. Si es existente, validar propiedad, elegibilidad y compatibilidad sin volver a crear el contenido.</td></tr>
+<tr><td>Pieza nueva</td><td>Claude crea <code>assets/approved/</code>. Si el archivo aún no está allí, continúa con las demás validaciones y solicita al usuario agregarlo antes de la creación real del creativo.</td></tr>
+<tr><td>Placements</td><td>Consultar placements efectivos/recomendaciones. No asumir que todos los placements elegidos son compatibles.</td></tr>
+<tr><td>Instagram</td><td>Validar cuenta profesional, vinculación y autorización efectiva para esa cuenta publicitaria.</td></tr>
+<tr><td>WhatsApp</td><td>Confirmar WhatsApp Business, número vinculado a Página/portafolio y recursos requeridos para la ruta seleccionada.</td></tr>
+<tr><td>Website</td><td>URL válida; Pixel/Dataset si la optimización lo requiere.</td></tr>
+<tr><td>Leads</td><td>Formulario instantáneo o configuración web/mensajería/call aprobada según destino.</td></tr>
+<tr><td>App</td><td>App ID, store URL y promoted_object/eventos necesarios.</td></tr>
+<tr><td>Catálogo</td><td>Catalog ID / Product Set cuando corresponda.</td></tr>
+<tr><td>Facturación</td><td>Cuenta activa y fuente de pago válida cuando el campo sea accesible.</td></tr>
+<tr><td>Seguridad</td><td><code>DRY_RUN=true</code>, <code>ALLOW_WRITES=false</code>, <code>ALLOW_ACTIVATION=false</code> al iniciar.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>10. Genera tu Prompt Maestro de inicio</h2>
+<p>Cuando hayas completado el laboratorio, genera la instrucción inicial. El prompt ordenará a Claude Code crear todas las carpetas, archivos, código, pruebas, guards y preflight. No habilitará escritura real.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px;">
+<button class="primary" onclick="generatePrompt()">Generar Prompt Maestro</button>
+<button class="secondary" onclick="loadExample()">Cargar ejemplo ficticio</button>
+<button class="secondary" onclick="copyPrompt()">Copiar prompt</button>
+</div>
+<textarea id="promptOut" class="bigprompt" placeholder="Aquí aparecerá el Prompt Maestro final..."></textarea>
+</section>
+
+<section class="card">
+<h2>11. ¿Para qué te servirá este agente y cómo puede crecer?</h2>
+<div class="chips">
+<span class="chip">Menos paradas evitables</span><span class="chip">Brief estructurado</span>
+<span class="chip">Validación real API</span><span class="chip">Creación PAUSED</span>
+<span class="chip">Trazabilidad</span><span class="chip">Aprobación del usuario</span>
+<span class="chip">Análisis posterior</span><span class="chip">Reutilizable por empresa</span>
+</div>
+<p>Después puede ampliarse con análisis de desempeño, recomendaciones de optimización, generación de variantes, CRM, Google Sheets/Drive, un agente de WhatsApp independiente y finalmente un sistema multiagente.</p>
+</section>
+
+<section class="card">
+<h2>12. Fuentes oficiales para validar antes de implementar</h2>
+<ul>
+<li><a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api" target="_blank">Meta Marketing API</a></li>
+<li><a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/placement-targeting" target="_blank">Placement Targeting</a></li>
+<li><a href="https://developers.facebook.com/docs/marketing-api/adset/destination_type/" target="_blank">Destination Type</a></li>
+<li><a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-whatsapp" target="_blank">Ads that Click to WhatsApp</a></li>
+<li><a href="https://www.facebook.com/business/help/447934475640650" target="_blank">Meta Business Help — Click to WhatsApp</a></li>
+</ul>
+<div class="note">El laboratorio no congela para siempre los campos técnicos de Meta: el Prompt Maestro obliga al agente a verificar la versión y elegibilidad vigentes antes de cualquier escritura.</div>
+</section>
+
+<div class="footer"><strong>Elaborado por Leydis Córdoba — DC Consultorías SAS</strong><br>Material con fines exclusivamente académicos. Laboratorio de construcción de Agente Meta Ads con Visual Studio Code — Cel. 3106315167</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const get = id => ($(id)?.value || "").trim();
+const val = (id,fallback) => get(id) || fallback;
+
+const destinationMap = {
+  OUTCOME_AWARENESS: [
+    ["NONE","Sin destino externo obligatorio"],
+    ["WEBSITE","Sitio web / enlace informativo"],
+    ["CALLS","Llamadas — si Call Ads es elegible"]
+  ],
+  OUTCOME_TRAFFIC: [
+    ["WEBSITE","Sitio web"],
+    ["APP","Aplicación"],
+    ["MESSENGER","Messenger"],
+    ["INSTAGRAM_DIRECT","Instagram Direct"],
+    ["INSTAGRAM_PROFILE","Perfil de Instagram"],
+    ["WHATSAPP","WhatsApp — requiere WhatsApp Business"]
+  ],
+  OUTCOME_ENGAGEMENT: [
+    ["ON_AD","Interacción dentro de Meta / publicación / video"],
+    ["MESSENGER","Messenger"],
+    ["INSTAGRAM_DIRECT","Instagram Direct"],
+    ["WHATSAPP","WhatsApp — requiere WhatsApp Business"]
+  ],
+  OUTCOME_LEADS: [
+    ["LEAD_FORM","Formulario instantáneo"],
+    ["WEBSITE","Sitio web"],
+    ["MESSENGER","Messenger"],
+    ["INSTAGRAM_DIRECT","Instagram Direct"],
+    ["WHATSAPP","WhatsApp — requiere WhatsApp Business"],
+    ["CALLS","Llamadas — si elegible"]
+  ],
+  OUTCOME_APP_PROMOTION: [
+    ["APP","Aplicación"]
+  ],
+  OUTCOME_SALES: [
+    ["WEBSITE","Sitio web"],
+    ["APP","Aplicación"],
+    ["CATALOG","Catálogo / tienda"],
+    ["WHATSAPP","WhatsApp — validar disponibilidad para la configuración"],
+    ["MESSENGER","Messenger — validar disponibilidad"],
+    ["CALLS","Llamadas — si elegible"]
+  ]
+};
+
+const destHints = {
+  NONE:"Adecuado cuando la meta principal es reconocimiento/alcance y no existe un destino externo obligatorio.",
+  WEBSITE:"Requiere URL. Según la optimización, puede requerir Pixel/Dataset y eventos.",
+  APP:"Requiere App ID, store URL y configuración/promoted_object compatible.",
+  LEAD_FORM:"Requiere formulario instantáneo existente o una fase separada para crearlo.",
+  WHATSAPP:"Requiere WhatsApp Business y número conectado a una Página o portafolio empresarial; no usar WhatsApp personal.",
+  MESSENGER:"Requiere Página autorizada y configuración de messaging ads compatible.",
+  INSTAGRAM_DIRECT:"Requiere Instagram profesional y autorización efectiva para la cuenta publicitaria.",
+  INSTAGRAM_PROFILE:"Requiere Instagram profesional y destination_type compatible.",
+  CALLS:"Requiere teléfono de negocio y elegibilidad de Call Ads para el objetivo/país.",
+  CATALOG:"Requiere Catalog ID y, cuando aplique, Product Set.",
+  ON_AD:"La interacción se optimiza dentro de Meta; no inventar destino externo."
+};
+
+function updateDestinations(){
+  const obj = get("objMeta") || "OUTCOME_TRAFFIC";
+  const sel = $("destination");
+  const previous = sel.value;
+  sel.innerHTML = "";
+  (destinationMap[obj]||[]).forEach(([v,t])=>{
+    const o=document.createElement("option"); o.value=v; o.textContent=t; sel.appendChild(o);
+  });
+  if([...sel.options].some(o=>o.value===previous)) sel.value=previous;
+  updateDestinationRequirements();
+}
+
+function updateDestinationRequirements(){
+  document.querySelectorAll('[id^="dest_"]').forEach(x=>x.classList.remove("show"));
+  const d=get("destination");
+  const map={
+    WEBSITE:"dest_website", APP:"dest_app", LEAD_FORM:"dest_leadform", WHATSAPP:"dest_whatsapp",
+    MESSENGER:"dest_messenger", INSTAGRAM_DIRECT:"dest_instagram_direct",
+    INSTAGRAM_PROFILE:"dest_instagram_profile", CALLS:"dest_calls",
+    CATALOG:"dest_catalog", ON_AD:"dest_onad", NONE:"dest_none"
+  };
+  if(map[d]) $(map[d]).classList.add("show");
+  $("destinationHint").textContent = destHints[d] || "";
+}
+
+function togglePlacements(){
+  $("manualPlacements").classList.toggle("show",get("placementMode")==="MANUAL");
+}
+function updateCreativeSource(){
+  const v=get("creativeSource");
+  $("newCreativeBlock").classList.toggle("show", v==="NEW_CREATIVE");
+  $("existingFbBlock").classList.toggle("show", v==="EXISTING_FB_POST");
+  $("existingIgBlock").classList.toggle("show", v==="EXISTING_IG_MEDIA");
+  if(v==="NEW_CREATIVE") updateAssetAvailability();
+}
+
+function updateAssetAvailability(){
+  const v=get("assetAvailability");
+  $("assetNameBlock").classList.toggle("show", v==="READY");
+  $("assetPendingBlock").classList.toggle("show", v==="PENDING");
+}
+function getPlacements(){
+  if(get("placementMode")==="ADVANTAGE_PLUS") return "ADVANTAGE_PLUS / AUTOMÁTICOS";
+  const vals=[...document.querySelectorAll('input[name="placement"]:checked')].map(x=>x.value);
+  return vals.length?vals.join(", "):"XXXXX_SELECCIONAR_PLACEMENTS_MANUALES";
+}
+function destinationSpecific(){
+  const d=get("destination");
+  const x={
+    WEBSITE:`URL=${val("url","XXXXX_URL")}; PIXEL_DATASET=${val("pixelInfo","XXXXX_PIXEL_DATASET_SI_APLICA")}`,
+    APP:`PROMOTED_APP_ID=${val("appId","XXXXX_APP_ID")}; STORE_URL=${val("appStoreUrl","XXXXX_STORE_URL")}`,
+    LEAD_FORM:`MODO=${val("leadFormMode","XXXXX_MODO_FORM")}; LEAD_FORM_ID=${val("leadFormId","XXXXX_FORM_ID_SI_EXISTE")}; CAMPOS=${val("leadFields","XXXXX_CAMPOS")}`,
+    WHATSAPP:`WA_BUSINESS_CONFIGURED=${val("waConfigured","NO_CONFIRMADO")}; WA_LINKED_TO_PAGE_OR_BUSINESS=${val("waLinked","NO_CONFIRMADO")}; WA_NUMBER=${val("waNumber","XXXXX_NUMERO_WA_BUSINESS")}; WABA_ID=${val("wabaId","XXXXX_WABA_ID_SI_APLICA")}; PHONE_NUMBER_ID=${val("waPhoneId","XXXXX_PHONE_NUMBER_ID_SI_APLICA")}`,
+    CALLS:`BUSINESS_PHONE=${val("callNumber","XXXXX_TELEFONO")}`,
+    CATALOG:`CATALOG_ID=${val("catalogId","XXXXX_CATALOG_ID")}; PRODUCT_SET_ID=${val("productSetId","XXXXX_PRODUCT_SET_SI_APLICA")}`,
+    MESSENGER:`PAGE_ID debe validarse desde .env`,
+    INSTAGRAM_DIRECT:`Instagram profesional debe validarse como destino e identidad autorizada`,
+    INSTAGRAM_PROFILE:`Instagram profesional debe validarse para INSTAGRAM_PROFILE`,
+    ON_AD:`Sin destino externo; optimización dentro de Meta`,
+    NONE:`Sin destino externo obligatorio`
+  };
+  return x[d]||"";
+}
+
+function loadExample(){
+  const data={
+    empresa:"Nexo Muebles S.A.S.", servicio:"Mobiliario ergonómico y adecuación de oficinas",
+    valor:"Soluciones de mobiliario y asesoría para adecuar espacios de trabajo funcionales según las necesidades de cada empresa.",
+    objCom:"Generar tráfico calificado al catálogo y solicitudes de cotización.",
+    objMeta:"OUTCOME_TRAFFIC", pais:"Colombia", ciudad:"Medellín y Valle de Aburrá",
+    publico:"Dueños de pymes, gerentes administrativos, responsables de compras, talento humano y operaciones.",
+    edad:"28–60", intereses:"Pequeñas empresas, mobiliario de oficina, ergonomía, administración de empresas",
+    identity:"PAGE_PLUS_IG", creativeSource:"NEW_CREATIVE", creativeFormat:"SQUARE_FEED", assetAvailability:"READY", assetFileName:"nexo_muebles_ad_01.png",
+    copy:"Tono profesional. No prometer porcentajes de productividad ni resultados garantizados.",
+    cta:"Más información", placementMode:"ADVANTAGE_PLUS",
+    presupuesto:"40000", moneda:"COP", duracion:"7 días", pago:"Sí, confirmado",
+    bidStrategy:"LOWEST_COST_WITHOUT_CAP",
+    reglas:"No modificar presupuesto, segmentación, fechas, identidad, CTA o creativo sin aprobación expresa de la persona responsable."
+  };
+  for(const [k,v] of Object.entries(data)){ if($(k)) $(k).value=v; }
+  updateDestinations();
+  $("destination").value="WEBSITE"; updateDestinationRequirements();
+  $("url").value="https://www.nexomuebles-ejemplo.com/catalogo";
+  $("pixelInfo").value="Por validar; no necesario para optimización a LINK_CLICKS";
+  togglePlacements(); updateCreativeSource(); updateAssetAvailability(); generatePrompt();
+}
+
+function generatePrompt(){
+  const P={
+    empresa:val("empresa","XXXXX_EMPRESA"),
+    servicio:val("servicio","XXXXX_PRODUCTO_O_SERVICIO"),
+    valor:val("valor","XXXXX_PROPUESTA_DE_VALOR"),
+    objCom:val("objCom","XXXXX_OBJETIVO_COMERCIAL"),
+    objMeta:val("objMeta","XXXXX_OBJETIVO_META"),
+    destination:val("destination","XXXXX_DESTINO"),
+    destinationConfig:destinationSpecific(),
+    pais:val("pais","XXXXX_PAIS"),
+    ciudad:val("ciudad","XXXXX_CIUDAD_O_ZONA"),
+    publico:val("publico","XXXXX_PUBLICO"),
+    edad:val("edad","XXXXX_EDAD"),
+    intereses:val("intereses","XXXXX_INTERESES"),
+    identity:val("identity","XXXXX_IDENTIDAD"),
+    creativeSource:val("creativeSource","XXXXX_ORIGEN_ANUNCIO"),
+    existingFbPostId:val("existingFbPostId","NO_APLICA_O_XXXXX_FACEBOOK_POST_ID"),
+    existingFbApproved:val("existingFbApproved","NO_CONFIRMADO"),
+    existingIgMediaId:val("existingIgMediaId","NO_APLICA_O_XXXXX_INSTAGRAM_MEDIA_ID"),
+    existingIgApproved:val("existingIgApproved","NO_CONFIRMADO"),
+    creativeFormat:val("creativeFormat","NO_APLICA_SI_PUBLICACION_EXISTENTE"),
+    assetAvailability:val("assetAvailability","PENDING"),
+    assetFileName:val("assetFileName","XXXXX_NOMBRE_ARCHIVO_O_PENDIENTE"),
+    copy:val("copy","XXXXX_COPY_O_LINEAMIENTOS"),
+    cta:val("cta","XXXXX_CTA"),
+    placementMode:val("placementMode","XXXXX_PLACEMENT_MODE"),
+    placements:getPlacements(),
+    presupuesto:val("presupuesto","XXXXX_PRESUPUESTO"),
+    moneda:val("moneda","XXXXX_MONEDA"),
+    duracion:val("duracion","XXXXX_DURACION"),
+    fechaInicio:val("fechaInicio","XXXXX_FECHA_O_DEFINIR"),
+    pago:val("pago","NO_CONFIRMADO"),
+    bidStrategy:val("bidStrategy","XXXXX_BID_STRATEGY"),
+    reglas:val("reglas","XXXXX_REGLAS")
+  };
+
+  const prompt=`# PROMPT MAESTRO — CONSTRUIR Y OPERAR AGENTE META ADS
+
+## 0. MISIÓN
+Actúa como arquitecto de software, especialista en Meta Marketing API y operador asistido de publicidad digital.
+
+Debes construir DESDE CERO, dentro de la carpeta actual de Visual Studio Code, un proyecto funcional que:
+1. cree automáticamente toda la estructura del agente;
+2. lea de forma segura las variables existentes en .env;
+3. valide la cuenta de Meta mediante GET;
+4. transforme este brief en un plan técnico;
+5. valide objetivo, destino, identidad, formato, placements, presupuesto y recursos;
+6. prepare payloads actuales;
+7. permanezca en READ ONLY hasta una autorización de la persona responsable posterior.
+
+NO te limites a explicar: crea carpetas, archivos, código, tests, comandos y documentación.
+
+Los únicos archivos creados manualmente por el usuario son:
+.env
+.gitignore
+
+NUNCA muestres META_ACCESS_TOKEN ni META_PAGE_ACCESS_TOKEN.
+
+## 1. BRIEF COMERCIAL CONFIRMADO
+
+EMPRESA = ${P.empresa}
+PRODUCTO_O_SERVICIO = ${P.servicio}
+PROPUESTA_DE_VALOR = ${P.valor}
+OBJETIVO_COMERCIAL = ${P.objCom}
+
+PAIS = ${P.pais}
+CIUDAD_O_ZONA = ${P.ciudad}
+PUBLICO_OBJETIVO = ${P.publico}
+EDAD = ${P.edad}
+INTERESES_O_SENALES = ${P.intereses}
+
+## 2. CONFIGURACIÓN PUBLICITARIA DESEADA
+
+OBJETIVO_META = ${P.objMeta}
+DESTINO_DESEADO = ${P.destination}
+CONFIGURACION_DESTINO = ${P.destinationConfig}
+
+IDENTIDAD_PUBLICITARIA = ${P.identity}
+
+ORIGEN_DEL_ANUNCIO = ${P.creativeSource}
+
+SI ORIGEN_DEL_ANUNCIO = NEW_CREATIVE:
+FORMATO_CREATIVO = ${P.creativeFormat}
+PIEZA_DISPONIBLE_AL_INICIO = ${P.assetAvailability}
+NOMBRE_ARCHIVO_ESPERADO = ${P.assetFileName}
+CARPETA_GESTIONADA_POR_EL_AGENTE = assets/approved/
+COPY_O_LINEAMIENTOS = ${P.copy}
+CTA = ${P.cta}
+
+SI ORIGEN_DEL_ANUNCIO = EXISTING_FB_POST:
+FACEBOOK_POST_ID = ${P.existingFbPostId}
+PUBLICACION_EXISTENTE_APROBADA = ${P.existingFbApproved}
+
+SI ORIGEN_DEL_ANUNCIO = EXISTING_IG_MEDIA:
+INSTAGRAM_MEDIA_ID = ${P.existingIgMediaId}
+CONTENIDO_EXISTENTE_APROBADO = ${P.existingIgApproved}
+
+MODO_PLACEMENTS = ${P.placementMode}
+PLACEMENTS_DESEADOS = ${P.placements}
+
+PRESUPUESTO_DIARIO = ${P.presupuesto}
+MONEDA = ${P.moneda}
+DURACION = ${P.duracion}
+FECHA_INICIO = ${P.fechaInicio}
+METODO_DE_PAGO_CONFIRMADO = ${P.pago}
+BID_STRATEGY_DESEADA = ${P.bidStrategy}
+
+REGLAS_COMERCIALES =
+${P.reglas}
+
+## 3. REGLA FUNDAMENTAL SOBRE META
+
+NO asumas que una combinación es válida solo porque aparece en este brief.
+
+Antes de cualquier futura escritura, valida contra META_API_VERSION y la cuenta real:
+- campaign objective;
+- destination_type / conversion location;
+- optimization_goal;
+- billing_event;
+- bid_strategy;
+- promoted_object;
+- identidad;
+- creative format;
+- effective placements;
+- requisitos del destino.
+
+Si una opción dejó de ser válida en la versión actual:
+NO la sustituyas silenciosamente.
+Explica el bloqueo y solicita decisión del usuario.
+
+## 4. VARIABLES DE .env
+
+Lee con process.env:
+META_ACCESS_TOKEN
+META_AD_ACCOUNT_ID
+META_APP_ID
+META_API_VERSION
+META_PAGE_ID
+META_INSTAGRAM_ACTOR_ID
+META_PIXEL_ID
+META_CATALOG_ID
+META_LEAD_FORM_ID
+META_PROMOTED_APP_ID
+META_WHATSAPP_BUSINESS_ACCOUNT_ID
+META_WHATSAPP_PHONE_NUMBER_ID
+META_PAGE_ACCESS_TOKEN
+DRY_RUN
+ALLOW_WRITES
+ALLOW_ACTIVATION
+
+Las variables de destino son CONDICIONALES:
+- Website: URL y Pixel/Dataset solo si la optimización/medición lo requiere.
+- App: promoted app ID y recursos de app.
+- Lead Form: form ID si existe.
+- Catalog: catalog ID / product set si aplica.
+- WhatsApp: exigir únicamente los recursos que la ruta actual de Meta necesite.
+No falles porque una variable opcional esté vacía si el destino no la utiliza.
+
+## 5. WHATSAPP — GUARDIA ESPECÍFICA
+
+Si DESTINO_DESEADO = WHATSAPP o se selecciona WhatsApp Status:
+
+Antes de construir el payload verifica:
+1. que se trata de WhatsApp Business, no WhatsApp personal;
+2. que el número está conectado a la Página o al portafolio empresarial requerido;
+3. que la cuenta publicitaria tiene acceso a la configuración necesaria;
+4. que las credenciales/IDs requeridos por la ruta actual existen;
+5. que objetivo, destino y placements son compatibles;
+6. si se pretende usar Instagram como identidad, valida la vinculación necesaria entre Instagram profesional y WhatsApp Business cuando aplique.
+
+Si cualquiera de estos requisitos falla:
+WHATSAPP_READINESS = NO
+y detente antes de escribir.
+
+## 6. IDENTIDAD Y ORIGEN DEL ANUNCIO
+
+IDENTIDAD y ORIGEN_DEL_ANUNCIO son decisiones distintas.
+
+Si IDENTITY_PUBLICITARIA = PAGE_ONLY:
+usa solo Página si es compatible.
+
+Si PAGE_PLUS_IG:
+valida mediante GET que Instagram profesional esté conectado Y autorizado para uso publicitario por la cuenta.
+
+Si ORIGEN_DEL_ANUNCIO = NEW_CREATIVE:
+- construye un nuevo Ad Creative;
+- valida formato, activo, copy, CTA y destino;
+- sube el activo solo en la futura fase autorizada de escritura;
+- obtiene image_hash o video_id real cuando corresponda.
+
+Si ORIGEN_DEL_ANUNCIO = EXISTING_FB_POST:
+- NO generes un nuevo Creative visual;
+- NO subas una nueva imagen;
+- valida que FACEBOOK_POST_ID exista;
+- valida que pertenezca a la Página autorizada;
+- valida que sea elegible para promoción;
+- conserva el contenido existente sin reescribirlo;
+- si Meta requiere una referencia técnica específica para usar esa publicación, constrúyela según META_API_VERSION.
+
+Si ORIGEN_DEL_ANUNCIO = EXISTING_IG_MEDIA:
+- NO generes un nuevo Creative visual;
+- valida INSTAGRAM_MEDIA_ID;
+- valida propiedad y elegibilidad;
+- valida que la cuenta profesional de Instagram esté autorizada para la cuenta publicitaria;
+- conserva el contenido existente sin reescribirlo;
+- usa la referencia técnica vigente requerida por META_API_VERSION.
+
+No interpretes “Instagram conectado a Página” como prueba suficiente de autorización publicitaria.
+
+## 7. PLACEMENTS
+
+Si MODO_PLACEMENTS = ADVANTAGE_PLUS:
+no fuerces listas manuales innecesarias.
+Obtén placements efectivos y recomendaciones cuando corresponda.
+
+Si MODO_PLACEMENTS = MANUAL:
+transforma PLACEMENTS_DESEADOS a:
+device_platforms
+publisher_platforms
+facebook_positions
+instagram_positions
+messenger_positions
+audience_network_positions
+u otros campos vigentes.
+
+Antes de POST consulta la elegibilidad/placements efectivos disponibles para:
+- objetivo;
+- destination;
+- optimization_goal;
+- billing_event;
+- promoted_object;
+- creative format.
+
+Si Meta filtra un placement:
+no cambies automáticamente la intención del usuario.
+Reporta EFFECTIVE_PLACEMENTS y PENDING_PLACEMENT_DECISION si es material.
+
+## 8. FORMATO CREATIVO Y GESTIÓN GUIADA DEL ARCHIVO
+
+Esta sección aplica principalmente cuando:
+ORIGEN_DEL_ANUNCIO = NEW_CREATIVE.
+
+Distingue:
+- origen del anuncio;
+- formato/activo creativo;
+- placement.
+
+Una Story o Reel puede requerir pieza vertical 9:16, pero Story/Reel son placements.
+Valida dimensiones y relación de aspecto antes de usar el activo.
+
+Para NEW_CREATIVE soporta, según elegibilidad actual:
+- imagen única;
+- video;
+- carrusel;
+- pieza vertical;
+- pieza cuadrada/feed;
+- múltiples adaptaciones.
+
+GESTIÓN DEL ARCHIVO — UX OBLIGATORIA:
+
+1. Durante la construcción inicial crea automáticamente:
+   assets/approved/
+
+2. El usuario NO debe crear esa carpeta manualmente.
+
+3. No exijas que el archivo exista antes de construir el proyecto.
+
+4. Después de construir la estructura:
+   - revisa assets/approved/;
+   - si NOMBRE_ARCHIVO_ESPERADO fue informado, busca exactamente ese archivo;
+   - si existen varios nombres separados por coma, valida cada uno.
+
+5. Si el archivo esperado YA existe:
+   - valida extensión;
+   - valida formato;
+   - valida dimensiones / relación de aspecto;
+   - valida compatibilidad con FORMATO_CREATIVO y placements;
+   - registra:
+     CREATIVE_ASSET_STATUS = READY
+
+6. Si el archivo NO existe:
+   NO detengas todo el sistema.
+   Registra:
+   CREATIVE_ASSET_STATUS = PENDING_USER_UPLOAD
+
+   Continúa con:
+   - verify;
+   - cuenta;
+   - permisos;
+   - objetivo/destino;
+   - identidad;
+   - placements;
+   - presupuesto;
+   - facturación;
+   - plan;
+   - demás verificaciones independientes del creativo.
+
+7. Cuando llegues al punto en que el archivo sea necesario, muestra al usuario una instrucción sencilla.
+
+   Si NOMBRE_ARCHIVO_ESPERADO está definido:
+   "El proyecto ya está listo. Para continuar con la preparación del anuncio, coloca [NOMBRE_ARCHIVO_ESPERADO] dentro de assets/approved/ y avísame cuando esté listo."
+
+   Si el nombre todavía no está definido:
+   "El proyecto ya está listo. Para continuar con la preparación del anuncio, coloca la imagen o video aprobado dentro de assets/approved/ y dime el nombre del archivo."
+
+8. Espera la respuesta del usuario.
+   No inventes el archivo.
+   No busques una imagen alternativa.
+   No generes una pieza diferente.
+
+9. Cuando el usuario indique que ya agregó el archivo:
+   - vuelve a inspeccionar assets/approved/;
+   - valida el archivo real;
+   - registra READY solo si cumple.
+
+10. Antes de cualquier creación REAL de Ad Creative:
+    CREATIVE_ASSET_STATUS debe ser READY.
+
+11. Si PIEZA_DISPONIBLE_AL_INICIO = PENDING:
+    esto NO es un fallo de construcción.
+    Es únicamente una acción pendiente del usuario.
+
+Para EXISTING_FB_POST o EXISTING_IG_MEDIA:
+- NO solicites subir archivo a assets/approved/;
+- no pidas un nuevo formato creativo como requisito;
+- inspecciona el formato real del contenido existente;
+- valida si ese contenido es compatible con los placements seleccionados;
+- si no lo es, detente y solicita decisión del usuario.
+
+## 9. ESTRUCTURA A CREAR
+
+META_ADS_AGENT/
+├── README.md
+├── CLAUDE.md
+├── package.json
+├── config/
+│   ├── account.js
+│   ├── campaign.js
+│   ├── destinations.js
+│   ├── placements.js
+│   └── limits.js
+├── src/
+│   ├── api/meta.js
+│   ├── verify.js
+│   ├── account.js
+│   ├── overview.js
+│   ├── campaigns.js
+│   ├── adsets.js
+│   ├── ads.js
+│   ├── insights.js
+│   ├── advertising/
+│   │   ├── brief.js
+│   │   ├── objective-destination-resolver.js
+│   │   ├── destination-validator.js
+│   │   ├── placement-validator.js
+│   │   ├── identity-validator.js
+│   │   ├── payment-validator.js
+│   │   ├── campaign-planner.js
+│   │   ├── audience-planner.js
+│   │   ├── creative-planner.js
+│   │   ├── campaign-builder.js
+│   │   ├── adset-builder.js
+│   │   ├── image-uploader.js
+│   │   ├── creative-builder.js
+│   │   └── ad-builder.js
+│   ├── safety/
+│   │   ├── approval.js
+│   │   ├── write-guard.js
+│   │   ├── activation-guard.js
+│   │   ├── budget-guard.js
+│   │   └── account-guard.js
+│   └── cli.js
+├── assets/
+│   ├── images/
+│   ├── videos/
+│   └── approved/
+├── briefs/
+├── proposals/
+├── reports/
+├── logs/
+└── tests/
+
+No recrees .env ni .gitignore.
+
+## 10. TECNOLOGÍA
+
+Node.js moderno + ESM.
+dotenv.
+fetch nativo.
+Dependencias mínimas.
+
+Crea npm scripts:
+verify
+overview
+campaigns
+adsets
+ads
+insights
+plan-campaign
+preflight
+validate-destination
+validate-placements
+validate-identity
+create-campaign
+create-adset
+upload-image
+create-creative
+create-ad
+
+## 11. MODO INICIAL DE SEGURIDAD
+
+Debes iniciar con:
+DRY_RUN=true
+ALLOW_WRITES=false
+ALLOW_ACTIVATION=false
+
+Con ALLOW_WRITES=false:
+bloquea POST/PUT/PATCH/DELETE.
+
+Con ALLOW_ACTIVATION=false:
+bloquea cualquier cambio a ACTIVE incluso si en una fase futura ALLOW_WRITES=true.
+
+## 12. VERIFY
+
+npm run verify debe comprobar:
+- variables obligatorias;
+- token;
+- cuenta;
+- permisos;
+- moneda/timezone;
+- Página;
+- Instagram cuando aplique;
+- acceso actual de API;
+- guards.
+
+Distingue:
+token expirado,
+permisos insuficientes,
+API access blocked,
+cuenta equivocada,
+otros errores.
+
+## 13. PREFLIGHT — EVITAR PARADAS PREVISIBLES
+
+Valida antes de escribir todo lo posible:
+
+CAMPAIGN:
+- objective;
+- buying_type;
+- status futuro PAUSED;
+- is_adset_budget_sharing_enabled=false cuando corresponda a presupuesto en Ad Set y la API lo requiera.
+
+AD SET:
+- budget unit;
+- schedule;
+- targeting;
+- optimization_goal;
+- billing_event;
+- bid_strategy;
+- destination;
+- promoted_object;
+- placements efectivos.
+
+Si BID_STRATEGY_DESEADA = LOWEST_COST_WITHOUT_CAP:
+no inventes bid_amount salvo que Meta indique que la combinación actual lo requiere.
+
+PAYMENT:
+consulta funding/payment readiness cuando sea accesible.
+Si la cuenta no tiene facturación válida y Meta la exige:
+detente antes de crear Ad.
+
+CREATIVE ASSET:
+- assets/approved/ debe existir porque lo crea el proyecto;
+- si ORIGEN_DEL_ANUNCIO=NEW_CREATIVE y el archivo aún no fue agregado:
+  CREATIVE_ASSET_STATUS=PENDING_USER_UPLOAD;
+- no bloquees verificaciones independientes por esta causa;
+- antes de upload-image o create-creative, exige CREATIVE_ASSET_STATUS=READY.
+
+IMAGE / VIDEO:
+image_hash o video_id solo existen después de una subida real.
+Nunca los inventes.
+Evita duplicados.
+Si el activo ya está en la librería y puede comprobarse que es exactamente el mismo, reutiliza su identificador cuando corresponda.
+
+## 14. BRIEF Y PLAN
+
+Genera:
+briefs/first_campaign.json
+proposals/FIRST_CAMPAIGN_PLAN.json
+proposals/FIRST_CAMPAIGN_PLAN.md
+proposals/FIRST_CAMPAIGN_PREFLIGHT.json
+proposals/FIRST_CAMPAIGN_PREFLIGHT.md
+
+Distingue:
+CONFIRMED
+RECOMMENDED
+MISSING
+REQUIRES_USER_DECISION
+BLOCKED
+
+No inventes métricas ni rendimiento.
+
+## 15. CREACIÓN REAL — SOLO EN FASE POSTERIOR
+
+Secuencia futura:
+Campaign PAUSED
+→ GET
+Ad Set PAUSED
+→ GET
+Upload asset / obtener hash
+→ GET
+Ad Creative
+→ GET
+Ad PAUSED
+→ GET
+User Meta Review
+→ autorización independiente de activación.
+
+Nunca crees Campaign, Ad Set o Ad como ACTIVE.
+
+## 16. ANTI-DUPLICADOS Y ERRORES
+
+Antes de cada POST:
+consulta si el objeto ya existe para esta ejecución.
+
+Ante timeout:
+GET primero.
+No retry ciego.
+
+Ante error de Meta:
+no agregues campos por intuición si alteran una decisión de negocio.
+Una corrección técnica determinística puede proponerse, documentarse y aplicarse solo dentro de la autoridad definida.
+Dos opciones válidas de negocio = decisión del usuario.
+
+## 17. TESTS
+
+Prueba:
+- no write con ALLOW_WRITES=false;
+- no activate con ALLOW_ACTIVATION=false;
+- account guard;
+- secret redaction;
+- objective/destination validation;
+- WhatsApp readiness guard;
+- placement validation;
+- duplicate guard;
+- no ACTIVE by default.
+
+## 18. CLAUDE.md
+
+Incluye:
+Never expose secrets.
+Read before write.
+Validate objective + destination.
+Validate effective placements.
+WhatsApp Business required for WhatsApp routes.
+No silent identity substitution.
+No blind retries.
+No invented metrics.
+No automatic activation.
+User decision for material business choices.
+
+## 19. PRIMERA EJECUCIÓN AHORA
+
+1. crea toda la estructura, incluyendo assets/approved/;
+2. instala dependencias;
+3. ejecuta tests;
+4. ejecuta verify;
+5. si PASS, overview;
+6. construye brief;
+7. valida objetivo/destino;
+8. valida identidad;
+9. valida placements;
+10. si ORIGEN_DEL_ANUNCIO=NEW_CREATIVE, revisa si la pieza ya está en assets/approved/;
+11. si falta la pieza, registra PENDING_USER_UPLOAD pero NO detengas las demás validaciones;
+12. genera plan;
+13. genera preflight;
+14. NO habilites escritura;
+15. NO crees objetos en Meta.
+
+Si la pieza está pendiente, al final muestra también una acción clara:
+NEXT_USER_ACTION =
+"Coloca la pieza aprobada dentro de assets/approved/ y avísame cuando esté lista."
+
+Si ya conoces NOMBRE_ARCHIVO_ESPERADO, incluye el nombre exacto en esa instrucción.
+
+Al finalizar muestra solamente:
+
+PROJECT_BUILD =
+TESTS =
+VERIFY =
+META_API_ACCESS =
+ACCOUNT_VALIDATION =
+OBJECTIVE_VALIDATION =
+DESTINATION_VALIDATION =
+DESTINATION_READINESS =
+IDENTITY_VALIDATION =
+PLACEMENT_VALIDATION =
+EFFECTIVE_PLACEMENTS =
+PAYMENT_READINESS =
+CREATIVE_ASSET_STATUS =
+CREATIVE_READINESS =
+NEXT_USER_ACTION =
+BRIEF_STATUS =
+CAMPAIGN_PLAN_STATUS =
+PREFLIGHT_STATUS =
+WRITE_GUARD =
+ACTIVATION_GUARD =
+MISSING_INPUTS =
+USER_DECISIONS_REQUIRED =
+READY_FOR_USER_REVIEW =
+
+INICIA AHORA.`;
+
+  $("promptOut").value=prompt;
+}
+
+async function copyPrompt(){
+  if(!$("promptOut").value) generatePrompt();
+  await navigator.clipboard.writeText($("promptOut").value);
+  alert("Prompt Maestro copiado.");
+}
+
+updateDestinations();
+togglePlacements();
+updateCreativeSource();
+updateAssetAvailability();
+</script>
+</body>
+</html>

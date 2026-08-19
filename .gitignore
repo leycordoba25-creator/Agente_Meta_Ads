@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+logs/
+reports/
+.DS_Store
+Thumbs.db
+.vscode/
